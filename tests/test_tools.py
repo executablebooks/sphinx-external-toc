@@ -7,6 +7,7 @@ from sphinx_external_toc.tools import (
     create_site_from_toc,
     create_site_map_from_path,
     migrate_jupyter_book,
+    natural_sort,
 )
 
 TOC_FILES = list(Path(__file__).parent.joinpath("_toc_files").glob("*.yml"))
@@ -23,6 +24,12 @@ def test_file_to_sitemap(path: Path, tmp_path: Path, data_regression):
     create_site_from_toc(path, root_path=site_path)
     file_list = [p.relative_to(site_path).as_posix() for p in site_path.glob("**/*")]
     data_regression.check(sorted(file_list))
+
+
+def test_natural_sort_unicode_digits():
+    assert natural_sort(["index", "١٠", "2", "٣"]) == ["2", "٣", "١٠", "index"]
+    # Superscripts are digits, but cannot be parsed as decimal integers.
+    assert natural_sort(["²", "index"]) == ["index", "²"]
 
 
 def test_create_site_map_from_path(tmp_path: Path, data_regression):
