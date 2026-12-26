@@ -212,10 +212,10 @@ def natural_sort(iterable):
     """Sort an iterable by https://en.wikipedia.org/wiki/Natural_sort_order."""
 
     def _convert(text):
-        return int(text) if text.isdigit() else text.lower()
+        return int(text) if text.isdecimal() else text.lower()
 
     def _alphanum_key(key):
-        return [_convert(c) for c in re.split("([0-9]+)", key)]
+        return [_convert(c) for c in re.split(r"(\d+)", key)]
 
     return sorted(iterable, key=_alphanum_key)
 
